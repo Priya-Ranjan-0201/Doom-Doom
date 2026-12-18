@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Doom
+Comment=Open-source computer-use agent: full screen by default, Private mode for one app
+Exec=doom
+Icon=doom
+Terminal=true
+Categories=Utility;

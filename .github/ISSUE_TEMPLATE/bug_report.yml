@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug, voice issue, or unexpected behavior in DOOM DOOM
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: DOOM DOOM version / commit
+      placeholder: "0.1.0-beta"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (experimental)
+        - Linux (unsupported)
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: STT & model preset used
+      placeholder: "faster-whisper:base + ollama:qwen2.5vl:7b"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Click Talk\n2. Say '...'\n3. Expected vs actual result"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs (remove API keys and private data first)
+      render: text

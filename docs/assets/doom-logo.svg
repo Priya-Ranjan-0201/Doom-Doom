@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 26 228 228" fill="none">
+  <defs>
+    <linearGradient id="doomDropGrad" x1="36" y1="36" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8F61"/>
+      <stop offset="48%" stop-color="#FF6233"/>
+      <stop offset="100%" stop-color="#E34A1C"/>
+    </linearGradient>
+    <radialGradient id="doomCoreGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(122 118) rotate(45) scale(86)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#FF8F61" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#B4310C" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+  <path d="M31.93 30.54L184.34 73.35A90 90 0 1 1 73.35 184.34L30.54 31.93Q30 30 31.93 30.54Z" fill="url(#doomDropGrad)"/>
+  <path d="M31.93 30.54L184.34 73.35A90 90 0 1 1 73.35 184.34L30.54 31.93Q30 30 31.93 30.54Z" fill="url(#doomCoreGlow)" stroke="#FF8F61" stroke-opacity="0.55" stroke-width="2"/>
+  <ellipse cx="125" cy="125" rx="45" ry="30" transform="rotate(-45 125 125)" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="112" cy="112" r="16" fill="#071A31" fill-opacity="0.18"/>
+  <circle cx="112" cy="112" r="7" fill="#FCFBF8" fill-opacity="0.9"/>
+</svg>

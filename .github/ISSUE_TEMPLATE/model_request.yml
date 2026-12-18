@@ -1,0 +1,26 @@
+name: Model Request
+description: Request support for a local or cloud LLM / STT / TTS model
+labels: ["model-request", "help wanted"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model name
+      placeholder: "e.g., ollama:qwen3-vl:8b"
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Model license & source URL
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Model type
+      options:
+        - Local vision/planner (offline)
+        - Local STT (speech-to-text)
+        - Local TTS (text-to-speech)
+        - Cloud API (user brings own key)

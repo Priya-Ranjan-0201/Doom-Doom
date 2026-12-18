@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://priya-ranjan-0201.github.io/Doom-Doom/sitemap.xml

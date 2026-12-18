@@ -1,0 +1,35 @@
+name: Speed and Safety Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,voice]"
+      - name: Run unit & safety tests
+        run: |
+          python -m pytest tests/safety/test_attacks.py tests/test_m1_bus_speed.py tests/test_m2_to_m8.py tests/test_windows_live.py tests/test_testlog.py -v
+      - name: Run CI integrity & leak gate
+        run: |
+          python scripts/ci/gate.py pins
+          python scripts/ci/gate.py leaks
+          python scripts/ci/gate.py conflicts
+          python scripts/ci/gate.py workflows
+      - name: Run speed benchmark regression guard (>10% median slowdown fails)
+        run: |
+          python -m doom bench speed --repeats 5 --baseline benchmarks/speed_baseline.json --max-regression-pct 10 --floor-ms 0.05

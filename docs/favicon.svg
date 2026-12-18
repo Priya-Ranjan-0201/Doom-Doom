@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 26 228 228" fill="none">
+  <defs>
+    <linearGradient id="doomDropFav" x1="36" y1="36" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8F61"/>
+      <stop offset="48%" stop-color="#FF6233"/>
+      <stop offset="100%" stop-color="#E34A1C"/>
+    </linearGradient>
+  </defs>
+  <path d="M31.93 30.54L184.34 73.35A90 90 0 1 1 73.35 184.34L30.54 31.93Q30 30 31.93 30.54Z" fill="url(#doomDropFav)" stroke="#E34A1C" stroke-width="2"/>
+  <ellipse cx="125" cy="125" rx="45" ry="30" transform="rotate(-45 125 125)" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="112" cy="112" r="8" fill="#FCFBF8" fill-opacity="0.9"/>
+</svg>

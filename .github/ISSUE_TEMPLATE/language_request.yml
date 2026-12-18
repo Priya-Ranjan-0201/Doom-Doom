@@ -1,0 +1,18 @@
+name: Language Request
+description: Help add or improve a language pack (commands, STT prompt, tests)
+labels: ["language-pack", "good first issue"]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language name & ISO code
+      placeholder: "e.g., Tamil (ta), Marathi (mr), Bengali (bn)"
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: 5–10 example everyday voice commands
+      placeholder: "Open YouTube\nScroll down\nWhat time is it?\nStop"
+    validations:
+      required: true

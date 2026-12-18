@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local-First AI Desktop Agent for Windows &amp; Mac | DOOM DOOM</title>
+  <meta name="description" content="DOOM DOOM is the free, open-source voice &amp; screen desktop agent in English, Hindi, and Hinglish. Talk, and it clicks, types, and scrolls for you at ₹0.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 0. Top Announcement Bar -->
+  <aside class="ltb" id="topbar">
+    <span><strong>DOOM DOOM · Open Source (MIT)</strong> · Speak in English, Hindi, or Hinglish · Offline with faster-whisper &amp; Ollama · <strong>₹0 / $0</strong></span>
+    <a href="#install" class="ltb-cta">Install on Windows &amp; Mac →</a>
+    <button class="ltb-x" aria-label="Hide the announcement bar" onclick="document.getElementById('topbar').classList.add('is-hidden')">✕</button>
+  </aside>
+
+  <!-- 1. Sticky Header -->
+  <header class="nav" id="main-nav">
+    <div class="nav-in">
+      <a href="#top" class="logo">
+        <img src="assets/doom-logo.svg" alt="DOOM DOOM Drop">
+        <span>DOOM DOOM</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#accessibility">Who it’s for</a>
+        <a href="#compare">Local vs Cloud</a>
+        <a href="#faq">FAQ</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#open-source" class="btn btn-sm btn-line">
+          <span>★ GitHub</span>
+          <span class="count">MIT</span>
+        </a>
+        <a href="#install" class="btn btn-sm btn-primary">Download DOOM DOOM</a>
+        <button class="menu-btn" id="mmenu" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Card + Interactive Glass Demo -->
+  <section id="top" class="hero">
+    <div class="hero-card sq">
+      <img src="assets/doom-logo.svg" alt="DOOM DOOM Companion" class="hero-drop">
+      <h1 class="h1">Talk. It clicks.</h1>
+      <p class="lede">
+        DOOM DOOM is the free, open-source AI agent for Windows &amp; Mac. Speak in English, Hindi, or Hinglish —
+        and it clicks, types, opens apps, and controls your system at ₹0.
+      </p>
+      <div class="hero-ctas">
+        <a href="#install" class="btn btn-primary">Download for Windows &amp; Mac</a>
+        <a href="#how" class="btn btn-line">See how it works</a>
+      </div>
+
+      <div class="demo">
+        <div class="stage">
+          <div class="stage-bar">
+            <div class="stage-dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i> <span style="margin-left:8px;">DOOM DOOM · Alt+D</span></div>
+            <div class="voice-pill">
+              <span class="wave-bars"><span></span><span></span><span></span><span></span></span>
+              <span id="hero-heard">“YouTube kholo”</span>
+            </div>
+            <div>Screen → <strong>Ollama (Offline)</strong> · Esc × 2 stops</div>
+          </div>
+          <div class="stage-grid">
+            <div class="win-mock">
+              <div class="win-head">
+                <span id="demo-app-title">Browser · YouTube</span>
+                <span id="demo-tier-badge" class="free-pill">Tier 1 · 0.03 ms</span>
+              </div>
+              <div class="win-body">
+                <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">LIVE SCENE PREVIEW</div>
+                <h3 id="demo-scene-head" style="font-size:20px;margin-bottom:8px;">Opening https://youtube.com</h3>
+                <p id="demo-scene-body" style="font-size:14.5px;color:var(--ink-2);line-height:1.55;">
+                  DOOM DOOM matched your Hinglish command locally using <code>tier1_instant</code>, verified the URL against safety rules, and launched it directly with zero cloud calls.
+                </p>
+                <div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--panel);font:400 12.5px/1.6 var(--font-mono);color:var(--ink);" id="demo-cmd-log">
+                  [0.03 ms] route: tier1_instant (0 ms AI)<br>
+                  [0.10 ms] gate: allow (safe)<br>
+                  ✓ open "https://youtube.com"
+                </div>
+              </div>
+            </div>
+
+            <div class="pop-mock">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:15px;">Ask DOOM DOOM to do something</strong>
+                <span style="font:500 12px/1 var(--font-mono);color:var(--muted);">Alt+D</span>
+              </div>
+              <div class="pop-tabs" role="tablist">
+                <button class="pop-tab is-active" onclick="setHeroScene(0,this)">Hindi / Hinglish</button>
+                <button class="pop-tab" onclick="setHeroScene(1,this)">Answer email</button>
+                <button class="pop-tab" onclick="setHeroScene(2,this)">System control</button>
+                <button class="pop-tab" onclick="setHeroScene(3,this)">Offline Vision</button>
+              </div>
+              <div style="padding:12px;border-radius:12px;background:var(--panel);font-size:13.5px;color:var(--ink-2);" id="demo-reply">
+                <strong style="color:var(--ink);">DOOM DOOM:</strong> “Opening YouTube.”
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);">
+                <span>Permissions: Unified (Revocable)</span>
+                <span style="color:var(--cutaway);font-weight:600;">DOOM DOOM stop / Esc×2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-cap">Interactive demo: click any tab above to inspect how DOOM DOOM routes Hindi commands, drafts emails with confirmation, adjusts system controls, or reads your screen offline.</p>
+    </div>
+  </section>
+
+  <main class="frame">
+    <!-- 3. Model Compatibility Strip -->
+    <section class="fs fs-first trust">
+      <span class="dt dt-l"></span><span class="dt dt-r"></span>
+      <h2 class="trust-h">Works with the model you pick — local or cloud</h2>
+      <div class="trust-row">
+        <div class="trust-item">● Ollama (Offline)</div>
+        <div class="trust-item">◆ Google Gemini</div>
+        <div class="trust-item">■ LM Studio</div>
+        <div class="trust-item">◎ OpenAI</div>
+        <div class="trust-item">▲ Anthropic Claude</div>
+        <div class="trust-item">◈ OpenRouter</div>
+        <div class="trust-item">◇ DeepSeek</div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works (4-Step Accordion) -->
+    <section id="how" class="fs how">
+      <div class="how-panel sq">
+        <div class="sec-head">
+          <div>
+            <span class="overline">HOW IT WORKS</span>
+            <h2 class="h2">From your voice to a click, in four steps</h2>
+            <p class="lede" style="margin-top:12px;">You talk in English, Hindi, or Hinglish. DOOM DOOM routes simple requests in sub-millisecond speed, watches your screen when needed, and asks before anything irreversible.</p>
+          </div>
+          <a href="#open-source" class="btn btn-primary">Explore Architecture</a>
+        </div>
+
+        <div class="steps">
+          <div class="step is-active" onclick="setStep(0)">
+            <div class="step-in">
+              <div>
+                <div class="step-num">1</div>
+                <h3>Talk</h3>
+                <p>Press <strong>Alt+D</strong>, say <strong>“Open DOOM DOOM”</strong>, or click Talk. Local offline <code>faster-whisper:base</code> handles English, Hindi, and Hinglish at ₹0.</p>
+              </div>
+              <ul class="step-bullets">
+                <li>Local wake word &amp; <code>Alt+D</code> hotkey</li>
+                <li>EchoGuard ignores DOOM DOOM’s own voice</li>
+                <li><code>“DOOM DOOM stop”</code> / <code>“DOOM DOOM ruko”</code> aborts locally</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step" onclick="setStep(1)">
+            <div class="step-in">
+              <div>
+                <div class="step-num">2</div>
+                <h3>It sees &amp; routes</h3>
+                <p>Common actions hit Tier 1 rules &amp; AppCache in ~0.03 ms; UI tasks check Windows UIA / AX before sending change-gated frames.</p>
+              </div>
+              <ul class="step-bullets">
+                <li>3-tier routing: Rules → Slots → Vision</li>
+                <li>Sends changed screen frames only</li>
+                <li>Caches Start Menu apps &amp; user folders</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step" onclick="setStep(2)">
+            <div class="step-in">
+              <div>
+                <div class="step-num">3</div>
+                <h3>It acts</h3>
+                <p>DOOM DOOM opens apps, adjusts volume/media, backs up files before edits, verifies results with 1 retry, and shows a visual click ring.</p>
+              </div>
+              <ul class="step-bullets">
+                <li>Click, type, scroll, shortcuts &amp; media keys</li>
+                <li>Post-action check + 1 retry if missed</li>
+                <li>Read-only terminal direct; mutating asks first</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step" onclick="setStep(3)">
+            <div class="step-in">
+              <div>
+                <div class="step-num">4</div>
+                <h3>You stay in charge</h3>
+                <p>The safety gate lives outside the model. It asks before deletes, sends, or terminal writes, and blocks passwords, UAC, and CAPTCHAs.</p>
+              </div>
+              <ul class="step-bullets">
+                <li>Payments &amp; security need physical click/key</li>
+                <li>Press <code>Esc</code> twice anywhere to stop</li>
+                <li>Revocable 9-permission panel anytime</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The Companion (7 States) -->
+    <section id="companion" class="fs">
+      <span class="overline">THE COMPANION</span>
+      <h2 class="h2">Always know what it’s doing</h2>
+      <p class="lede" style="margin-top:12px;">DOOM DOOM’s Drop orb moves to target clicks and signals its exact status at a glance — coral for active voice, amber when paused or awaiting approval, crimson on error, and green when verified done.</p>
+
+      <div class="drop-grid">
+        <div class="drop-stage">
+          <div class="ds-orb-wrap">
+            <div class="ds-ring" id="ds-ring"></div>
+            <div class="ds-orb" id="ds-orb"></div>
+          </div>
+          <div class="ds-cap"><b id="ds-name">Idle</b> · <span id="ds-caption">Ready for Alt+D or “Open DOOM DOOM”</span></div>
+        </div>
+
+        <div class="state-list">
+          <button class="state-item" aria-pressed="true" onclick="setDrop('Idle','Ready for Alt+D or “Open DOOM DOOM”','#ff6233',this)"><span><strong>Idle</strong> — Follows your desktop workspace</span><span class="state-dot" style="background:#ff6233;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Listening','Rings pulse to your microphone','#ff8f61',this)"><span><strong>Listening</strong> — VAD + faster-whisper active</span><span class="state-dot" style="background:#ff8f61;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Thinking','Routing Tier 1 / Ollama / Gemini','#8db3ec',this)"><span><strong>Thinking</strong> — Planning safe action lines</span><span class="state-dot" style="background:#8db3ec;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Acting','Pointer ring shows target & executes','#e34a1c',this)"><span><strong>Acting</strong> — Typing, clicking &amp; verifying</span><span class="state-dot" style="background:#e34a1c;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Waiting for approval','Amber — confirm dangerous or mutating step','#f2a600',this)"><span><strong>Waiting for approval</strong> — Amber &amp; still</span><span class="state-dot" style="background:#f2a600;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Error','Shakes once with redacted clear message','#e3365a',this)"><span><strong>Error</strong> — Stopped safely without crashing</span><span class="state-dot" style="background:#e3365a;"></span></button>
+          <button class="state-item" aria-pressed="false" onclick="setDrop('Done','Verified complete & logged','#1fa971',this)"><span><strong>Done</strong> — Verified &amp; spoken reply</span><span class="state-dot" style="background:#1fa971;"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Use Cases Reel -->
+    <section id="use-cases" class="fs">
+      <span class="overline">USE CASES</span>
+      <h2 class="h2">What you can ask DOOM DOOM to do</h2>
+      <p class="lede" style="margin-top:12px;">Real desktop tasks across English, Hindi, and Hinglish — from sub-millisecond shortcuts to offline vision workflows.</p>
+
+      <div class="reel">
+        <div class="reel-list">
+          <button class="ri is-active" onclick="setUC(0,this)">
+            <div class="ri-title">Answer email cleanly</div>
+            <div class="ri-desc">Say who to reply to and what to say. DOOM DOOM types the draft and waits for confirmation before sending.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(1,this)">
+            <div class="ri-title">Open YouTube &amp; sites in Hindi</div>
+            <div class="ri-desc">Say “youtube kholo” or “play lo-fi on youtube” — routed locally in 0.03 ms with zero cloud cost.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(2,this)">
+            <div class="ri-title">Adjust volume, media &amp; settings</div>
+            <div class="ri-desc">Control “awaz badhao”, “gaana bajao”, “agla gaana”, or open Wi-Fi/Bluetooth Quick Settings instantly.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(3,this)">
+            <div class="ri-title">Encrypted memory, notes &amp; timers</div>
+            <div class="ri-desc">Encrypted in ~/.doom/memory.enc via Fernet + Windows DPAPI. Automatically refuses passwords, OTPs, and cards.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(4,this)">
+            <div class="ri-title">Back up &amp; organize user files</div>
+            <div class="ri-desc">Automatically copies a backup to ~/.doom/backups before changing any file, and keeps an Undo step ready.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(5,this)">
+            <div class="ri-title">Saved routines &amp; Teach Mode</div>
+            <div class="ri-desc">Record “good morning” once or let DOOM DOOM notice repeated commands after 3 runs and offer to automate them.</div>
+            <div class="ri-prog"></div>
+          </button>
+          <button class="ri" onclick="setUC(6,this)">
+            <div class="ri-title">Read-only terminal &amp; background tasks</div>
+            <div class="ri-desc">Runs safe read-only checks (`git status`, `whoami`) directly while requiring explicit approval before mutating commands.</div>
+            <div class="ri-prog"></div>
+          </button>
+        </div>
+
+        <div class="reel-panel">
+          <div class="win-mock">
+            <div class="win-head"><span id="uc-win-title">Mail · Draft Reply</span><span>Safety Gate: Confirmation Required</span></div>
+            <div class="win-body">
+              <div style="font-size:12px;color:var(--accent-text);font-weight:600;margin-bottom:8px;" id="uc-win-tag">VOICE REQUEST</div>
+              <h3 style="font-size:20px;margin-bottom:10px;" id="uc-win-head">“Reply to Grace saying I’ll review it at 5 PM.”</h3>
+              <p style="font-size:14.5px;color:var(--ink-2);line-height:1.6;" id="uc-win-body">
+                DOOM DOOM opens the reply box, types your message using safe keystroke events, and pauses at the Send button in Amber state until you confirm.
+              </p>
+              <div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--panel);font:400 13px/1.6 var(--font-mono);" id="uc-win-code">
+                level: dangerous (send)<br>status: waiting for clear user confirmation
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Who It's For (Full Gradient Band + Carousel) -->
+    <section id="accessibility" class="fs stories" style="padding-inline: 24px;">
+      <div class="stories-inner">
+        <span class="overline">WHO IT’S FOR</span>
+        <h2 class="h2">Built so everyone can use a computer.</h2>
+        <p class="lede">Speak in your natural mix of English and Hindi. Control your desktop hands-free, automate repetitive routines, and keep your data private.</p>
+
+        <div class="story-card">
+          <div>
+            <h3 style="font-size:26px;font-weight:600;margin-bottom:12px;" id="st-title">Answer email without using your hands</h3>
+            <p style="font-size:15.5px;color:var(--muted);line-height:1.65;margin-bottom:18px;" id="st-body">
+              Speak naturally in English or Hinglish. DOOM DOOM opens the message, drafts your reply, and waits for your approval before sending anything.
+            </p>
+            <div class="serif-pull" id="st-quote">“Say it once. DOOM DOOM does the clicking.”</div>
+            <ul class="tags" id="st-tags">
+              <li>Hands-free voice</li><li>Asks before sending</li><li>Esc×2 stop</li>
+            </ul>
+          </div>
+          <div class="story-visual">
+            <div style="font:500 12px/1 var(--font-mono);color:rgba(252,251,248,0.65);" id="st-badge">SCENARIO 1 OF 6</div>
+            <div>
+              <div style="font-size:22px;font-weight:600;margin-bottom:8px;" id="st-card-h">Accessibility &amp; Ergonomics</div>
+              <div style="font-size:14px;color:var(--night-ink-2);" id="st-card-sub">Zero subscription fees, local speech recognition, and predictable undoable actions.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-nav">
+          <button class="st-dot is-active" onclick="setStory(0,this)">1 · Hands-free email</button>
+          <button class="st-dot" onclick="setStory(1,this)">2 · Hindi &amp; Hinglish</button>
+          <button class="st-dot" onclick="setStory(2,this)">3 · 100% Offline PC</button>
+          <button class="st-dot" onclick="setStory(3,this)">4 · Power-user routines</button>
+          <button class="st-dot" onclick="setStory(4,this)">5 · Proactive alerts</button>
+          <button class="st-dot" onclick="setStory(5,this)">6 · Safe learning</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Local vs Cloud Architecture Section -->
+    <section id="compare" class="fs fs-first">
+      <span class="dt dt-l"></span><span class="dt dt-r"></span>
+      <div class="cmp-head">
+        <div>
+          <span class="overline">LOCAL OR CLOUD</span>
+          <h2 class="h2">Run 100% offline or pick your cloud model</h2>
+          <p class="lede" style="margin-top:12px;">DOOM DOOM runs every basic command, Hindi/Hinglish voice recognizer, and safety check on your own PC — with optional cloud models whenever you choose.</p>
+        </div>
+        <div class="chart">
+          <div style="font-weight:600;font-size:15px;margin-bottom:14px;">Measured latency by DOOM DOOM tier (Windows)</div>
+          <div class="bar-row"><span>Tier 1</span><div class="bar-track"><div class="bar-fill bar-doom" style="width:12%;"></div></div><strong>0.05 ms</strong></div>
+          <div class="bar-row"><span>STT Warm</span><div class="bar-track"><div class="bar-fill bar-sky1" style="width:36%;"></div></div><span>1.43 s</span></div>
+          <div class="bar-row"><span>Gemini Ping</span><div class="bar-track"><div class="bar-fill bar-sky2" style="width:52%;"></div></div><span>~1.8 s</span></div>
+          <div class="bar-row"><span>Visual Turn</span><div class="bar-track"><div class="bar-fill bar-sky5" style="width:74%;"></div></div><span>Local/Cloud</span></div>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th style="width:28%;">Layer</th>
+              <th class="cmp-hl" style="width:36%;">Local Offline Mode <span class="free-pill" style="margin-left:8px;">₹0 · Offline</span></th>
+              <th style="width:36%;">Cloud BYO-Key Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cost</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> ₹0 / $0 with Ollama, faster-whisper &amp; Tier 1 rules</td><td><span class="mk mk-mid">~</span> Free tier or pay-as-you-go with your API key</td></tr>
+            <tr><td><strong>Platforms</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> Windows <code>Doom.exe</code> verified + macOS/WSL2 source</td><td><span class="mk mk-yes">✓</span> Windows <code>Doom.exe</code> + macOS/WSL2 source</td></tr>
+            <tr><td><strong>Voice Languages</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> English, Hindi &amp; Hinglish offline (<code>faster-whisper:base</code>)</td><td><span class="mk mk-yes">✓</span> Gemini, OpenAI, or Groq audio APIs</td></tr>
+            <tr><td><strong>Instant Simple Commands</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> <code>0.05 ms</code> median (54/54 trilingual bench)</td><td><span class="mk mk-yes">✓</span> Runs locally first before calling cloud</td></tr>
+            <tr><td><strong>Vision Planner</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> Local Ollama (<code>qwen2.5vl:7b</code>) or LM Studio</td><td><span class="mk mk-yes">✓</span> Gemini, OpenAI, Claude, OpenRouter, DeepSeek</td></tr>
+            <tr><td><strong>Safety Gate</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> Enforced in local code + Esc×2 &amp; “DOOM DOOM stop”</td><td><span class="mk mk-yes">✓</span> Same local code gate + clear cloud notice</td></tr>
+            <tr><td><strong>Encrypted Memory &amp; Undo</strong></td><td class="cmp-hl"><span class="mk mk-yes">✓</span> Fernet + DPAPI encrypted memory + pre-edit file backups</td><td><span class="mk mk-yes">✓</span> Stored strictly locally, secrets rejected</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. Open Source Panel (Dusk Gradient) -->
+    <section id="open-source" class="fs os">
+      <div class="os-panel sq">
+        <div class="os-split">
+          <div>
+            <span class="overline">OPEN SOURCE</span>
+            <h2 class="h2">Built in the open</h2>
+            <p class="lede" style="margin:14px 0 24px;color:var(--ink-2);">
+              DOOM DOOM is MIT licensed, owned and maintained by Priya Ranjan. Every safety check, permission guard, and encrypted memory module lives right in code on your computer.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#install" class="btn btn-primary">Download Windows App</a>
+              <a href="#faq" class="btn btn-sky">Read Security FAQ</a>
+            </div>
+          </div>
+
+          <div class="gh-mock">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Priya-Ranjan-0201 / Doom-Doom</strong>
+              <span style="border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;font-size:12px;">MIT License</span>
+            </div>
+            <p style="margin-top:8px;color:var(--muted);">Voice &amp; screen desktop agent in English, Hindi &amp; Hinglish — local-first, zero-cost, Section 8 safety architecture.</p>
+            <ul class="gh-topics">
+              <li>voice-agent</li><li>windows</li><li>macos</li><li>hindi</li><li>faster-whisper</li><li>ollama</li>
+            </ul>
+            <div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 12.5px/1.7 var(--font-mono);color:var(--ink-2);">
+              📁 src/doom/ — Brain, voice, cache, route, sysctrl, permissions<br>
+              📁 windows-app/ — PyInstaller Doom.spec &amp; Windows GUI<br>
+              📁 app/ — Native Swift macOS app source<br>
+              📁 tests/ — Security attacks, trilingual, Phases 1–8
+            </div>
+          </div>
+        </div>
+
+        <div class="os-cards">
+          <div class="os-card"><h3>Verified Offline &amp; Safe</h3><p>Adversarial security tests guard against prompt injection, video audio attacks, shell injection, and token leaks.</p></div>
+          <div class="os-card"><h3>Tested on Windows &amp; Linux</h3><p>54/54 trilingual commands, 83 Windows &amp; 85 WSL2 Ubuntu tests verified in the repository.</p></div>
+          <div class="os-card"><h3>Full Ownership</h3><p>Zero telemetry lock-in, local encrypted memory, and revocable permissions controlled strictly by you.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ Section -->
+    <section id="faq" class="fs">
+      <div class="faq-grid">
+        <div class="faq-side">
+          <span class="overline">FAQ</span>
+          <h2 class="h2">Questions, answered</h2>
+          <p class="lede" style="margin-top:12px;">Everything verified against the codebase and hardware benchmarks on Windows 11 &amp; Ubuntu WSL2.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Is DOOM DOOM really free?</summary>
+            <p>Yes. DOOM DOOM is MIT licensed. Built-in instant rules, <code>faster-whisper:base</code> voice recognition, and local Ollama (<code>qwen2.5vl:7b</code>) run on your hardware at ₹0 / $0.</p>
+          </details>
+          <details>
+            <summary>Does DOOM DOOM understand English, Hindi, and Hinglish offline?</summary>
+            <p>Yes. Tested across 3 Hindi-capable STT engines, <code>faster-whisper:base</code> achieved 4/4 exact transcription at ~1.43 s warm offline, and <code>doom bench trilingual</code> passes 54/54 commands in <code>0.05 ms</code> median.</p>
+          </details>
+          <details>
+            <summary>What leaves my computer?</summary>
+            <p>In Local-Only mode (Ollama + <code>faster-whisper:base</code>), nothing leaves your computer. Whenever a cloud model (like Gemini) is chosen, DOOM DOOM’s privacy banner shows clearly before audio or screenshots are sent.</p>
+          </details>
+          <details>
+            <summary>How do I stop DOOM DOOM immediately?</summary>
+            <p>Press <code>Esc</code> twice within 1 second anywhere, click Stop, or say <code>“DOOM DOOM stop”</code> / <code>“DOOM DOOM ruko”</code> — handled locally with no model call.</p>
+          </details>
+          <details>
+            <summary>Will it send emails, delete files, or run destructive commands without asking?</summary>
+            <p>No. The safety gate sits outside the model. Dangerous actions always require clear confirmation, payments/security require a physical key/click, mutating terminal commands require approval, and existing files are backed up before editing.</p>
+          </details>
+          <details>
+            <summary>Why is my microphone silent on laptop speakers?</summary>
+            <p>Click <code>🎚 Test Mic</code> inside DOOM DOOM. If your built-in mic array is muted, check your keyboard’s hardware mic-mute key (<code>Fn+F4</code>/<code>F8</code>) or connect your headset — DOOM DOOM auto-falls back to live DirectSound headsets.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Install / Final CTA -->
+    <section id="install" class="fs fs-cta">
+      <img src="assets/doom-logo.svg" alt="DOOM Drop" style="width:80px;height:80px;margin:0 auto 20px;display:block;">
+      <h2 class="h2">Your desktop, by voice. Free.</h2>
+      <p class="lede" style="margin:14px auto 0;">Install on Windows right now or build from source on Windows, macOS, and Linux.</p>
+
+      <div class="inst">
+        <div class="inst-card">
+          <h3>Windows App (Installed &amp; Verified)</h3>
+          <p class="inst-note">Includes offline <code>faster-whisper:base</code>, Ollama auto-start, Alt+D hotkey, Tray Icon, and Section 8 Permissions.</p>
+          <div class="cmd">
+            <pre id="cmd-win">.\.venv\Scripts\python.exe -m PyInstaller windows-app\Doom.spec</pre>
+            <button class="copy-btn" onclick="copyCmd('cmd-win',this)">Copy</button>
+          </div>
+          <p class="inst-note">Installed binary: <code>%LOCALAPPDATA%\Programs\Doom\Doom.exe</code></p>
+        </div>
+
+        <div class="inst-card">
+          <h3>Run from Source (Python 3.12+)</h3>
+          <p class="inst-note">Verify doctor diagnostics and the 54-command trilingual benchmark in seconds.</p>
+          <div class="cmd">
+            <pre id="cmd-src">python -m doom doctor
+python -m doom bench trilingual
+python -m doom app</pre>
+            <button class="copy-btn" onclick="copyCmd('cmd-src',this)">Copy</button>
+          </div>
+          <p class="inst-note">Mac build from source on macOS 14+: <code>make app</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Dark Navy Footer -->
+  <footer class="foot">
+    <div class="foot-card sq">
+      <div class="foot-top">
+        <div>
+          <div class="foot-h">Talk. It clicks.<br>Free and open source.</div>
+          <a href="#top" class="foot-logo">
+            <img src="assets/doom-logo.svg" alt="DOOM DOOM">
+            <span>DOOM DOOM</span>
+          </a>
+        </div>
+        <div class="foot-cols">
+          <div>
+            <h3>Product</h3>
+            <ul>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#companion">The companion</a></li>
+              <li><a href="#use-cases">Use cases</a></li>
+              <li><a href="#compare">Compare</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Guides</h3>
+            <ul>
+              <li><a href="../GUIDE.md">Setup Guide</a></li>
+              <li><a href="#faq">Offline Ollama</a></li>
+              <li><a href="#faq">Hindi &amp; Hinglish</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Project</h3>
+            <ul>
+              <li><a href="../AUDIT.md">Audit &amp; Benchmarks</a></li>
+              <li><a href="../SECURITY.md">Security</a></li>
+              <li><a href="../LICENSE">License (MIT)</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Platforms</h3>
+            <ul>
+              <li><a href="#install">Windows (Verified)</a></li>
+              <li><a href="#install">macOS (Source)</a></li>
+              <li><a href="#open-source">Linux (WSL2 Tested)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-mid">
+        <div style="font-size:14px;color:var(--night-ink-2);">Works with local &amp; cloud models:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="ftile">Ollama (qwen2.5vl)</span>
+          <span class="ftile">Gemini Free</span>
+          <span class="ftile">LM Studio</span>
+          <span class="ftile">OpenAI</span>
+          <span class="ftile">Claude</span>
+        </div>
+      </div>
+
+      <div class="foot-fine">
+        <span>DOOM DOOM is owned and maintained by Priya Ranjan · Copyright (c) 2026 Priya Ranjan</span>
+        <span>MIT License · Built with clean accessibility &amp; local-first privacy</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('main-nav').classList.toggle('is-scrolled', window.scrollY > 12);
+    });
+
+    const HERO_SCENES = [
+      {
+        heard: '“YouTube kholo”',
+        title: 'Browser · YouTube',
+        badge: 'Tier 1 · 0.03 ms',
+        head: 'Opening https://youtube.com',
+        body: 'DOOM DOOM matched your Hinglish command locally using tier1_instant, checked the safety gate, and launched it directly with zero cloud calls.',
+        log: '[0.03 ms] route: tier1_instant (0 ms AI)\n[0.10 ms] gate: allow (safe)\n✓ open "https://youtube.com"',
+        reply: '“Opening YouTube.”'
+      },
+      {
+        heard: '“Reply to Grace saying I am on my way”',
+        title: 'Mail · Draft Reply',
+        badge: 'Safety Gate · Confirmation',
+        head: 'Drafted reply — waiting before Send',
+        body: 'DOOM DOOM reads the open compose window, types the message safely, and pauses in Amber Waiting for Approval before clicking Send.',
+        log: '[1.42 s] stt: faster-whisper:base\n✓ type "I am on my way"\n⏸ confirm before clicking Send',
+        reply: '“Draft is ready. Should I send it?”'
+      },
+      {
+        heard: '“Awaz badhao”',
+        title: 'Windows · System Audio',
+        badge: 'Tier 1 · Win32 SendInput',
+        head: 'Volume increased (+3 steps)',
+        body: 'Mapped directly to Windows VK_VOLUME_UP via tagged SendInput hardware events without calling any language model.',
+        log: '[0.02 ms] route: sys_vol_up\n✓ press volumeup (x3)\n✓ Audio updated',
+        reply: '“Volume increased.”'
+      },
+      {
+        heard: '“Describe what is open on screen”',
+        title: 'Ollama · qwen2.5vl:7b (Offline)',
+        badge: '100% Local Vision',
+        head: 'Screen checked offline via localhost:11434',
+        body: 'Zero bytes leave your PC. DOOM DOOM captures the 1280x720 frame and queries local Ollama vision right on your hardware.',
+        log: '[0.20 s] capture: 1280x720 JPEG (93 KB)\n[offline] ollama:qwen2.5vl:7b\n✓ say screen summary',
+        reply: '“Showing your active workspace window.”'
+      }
+    ];
+
+    function setHeroScene(i, btn) {
+      const s = HERO_SCENES[i];
+      document.getElementById('hero-heard').textContent = s.heard;
+      document.getElementById('demo-app-title').textContent = s.title;
+      document.getElementById('demo-tier-badge').textContent = s.badge;
+      document.getElementById('demo-scene-head').textContent = s.head;
+      document.getElementById('demo-scene-body').textContent = s.body;
+      document.getElementById('demo-cmd-log').innerHTML = s.log.replace(/\n/g, '<br>');
+      document.getElementById('demo-reply').innerHTML = '<strong style="color:var(--ink);">DOOM DOOM:</strong> ' + s.reply;
+      document.querySelectorAll('.pop-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    function setStep(idx) {
+      document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    }
+
+    function setDrop(name, cap, color, btn) {
+      document.getElementById('ds-name').textContent = name;
+      document.getElementById('ds-caption').textContent = cap;
+      document.getElementById('ds-orb').style.background = `linear-gradient(135deg, ${color}cc 0%, ${color} 100%)`;
+      document.getElementById('ds-orb').style.boxShadow = `0 22px 44px ${color}55`;
+      document.getElementById('ds-ring').style.borderColor = color;
+      document.querySelectorAll('.state-item').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+    }
+
+    const UC_ITEMS = [
+      ['Mail · Draft Reply', 'VOICE REQUEST', '“Reply to Grace saying I’ll review it at 5 PM.”', 'DOOM DOOM opens the reply box, types your message using safe keystroke events, and pauses at the Send button in Amber state until you confirm.', 'level: dangerous (send)\nstatus: waiting for clear user confirmation'],
+      ['Browser · Hindi Instant', 'HINGLISH (~0.03 MS)', '“YouTube kholo” / “Spotify chalao”', 'Matched offline in sub-millisecond time without touching Ollama or Gemini APIs.', 'route: tier1_instant\nopen "https://youtube.com"'],
+      ['Windows · Audio & Quick Settings', 'SYSTEM CONTROL', '“Awaz badhao” / “Wi-Fi settings”', 'Uses tagged Win32 VK volume/media keys and Windows Quick Settings shortcuts, blocking Lock/UAC/password screens.', 'intent: sys_vol_up\npress volumeup (x3)'],
+      ['Memory · ~/.doom/memory.enc', 'ENCRYPTED MEMORY', '“Remember my flight is at 8 AM”', 'Stored encrypted with Fernet + Windows DPAPI. Automatically rejects passwords, OTPs, API tokens, and card numbers.', 'cipher: Fernet + Win32 DPAPI\nsecret guard: active'],
+      ['Files · ~/.doom/backups/', 'BACKUP BEFORE CHANGE', '“Move report.txt to Archive”', 'Copies a timestamped backup before editing or moving any user file, verifies the destination, and pushes to UndoStack.', 'backup: ~/.doom/backups/report.20261217.txt\nundo: ready'],
+      ['Routines · Teach Mode', 'LEARNED WORKFLOWS', '“Good morning” → Gmail + Calendar + Music', 'Save routines explicitly or let PatternLearner suggest automating tasks after 3 repeats (offer only, never auto-executes).', 'pattern count: 3 -> Suggestion Offer\nstatus: awaiting user save'],
+      ['Terminal · Controlled Access', 'SECTION 8 TERMINAL', '“git status” vs “npm install …”', 'Read-only inspection commands run directly; mutating commands display the command and wait for explicit approval.', 'git status -> read_only (run)\nrm -rf / -> blocked']
+    ];
+
+    function setUC(i, btn) {
+      const [wt, tag, head, body, code] = UC_ITEMS[i];
+      document.getElementById('uc-win-title').textContent = wt;
+      document.getElementById('uc-win-tag').textContent = tag;
+      document.getElementById('uc-win-head').textContent = head;
+      document.getElementById('uc-win-body').textContent = body;
+      document.getElementById('uc-win-code').innerHTML = code.replace(/\n/g, '<br>');
+      document.querySelectorAll('.ri').forEach(el => el.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    const STORIES = [
+      ['Answer email without using your hands', 'Speak naturally in English or Hinglish. DOOM DOOM opens the message, drafts your reply, and waits for your approval before sending anything.', '“Say it once. DOOM DOOM does the clicking.”', ['Hands-free voice', 'Asks before sending', 'Esc×2 stop'], 'SCENARIO 1 OF 6', 'Accessibility & Ergonomics', 'Zero subscription fees, local speech recognition, and predictable undoable actions.'],
+      ['Speak in English, Hindi, or Hinglish', 'No stiff syntax needed. Mix languages naturally — “youtube kholo”, “awaz kam karo”, or “time kya hua hai”.', '“Built for the way you actually speak.”', ['54/54 trilingual', 'faster-whisper:base', 'EchoGuard'], 'SCENARIO 2 OF 6', 'Multilingual Desktop', 'Tested across English, Hindi, and Hinglish at 0.05 ms median routing.'],
+      ['Keep your screen & voice 100% offline', 'Run faster-whisper:base locally for voice and Ollama qwen2.5vl:7b on your machine — nothing leaves your PC.', '“Your screen stays yours.”', ['Ollama qwen2.5vl:7b', 'Offline STT', 'DPAPI Memory'], 'SCENARIO 3 OF 6', 'Privacy First', 'Explicit banner notifies you whenever any cloud model is selected.'],
+      ['Automate daily work routines safely', 'Record your morning workflow once with Teach Mode and replay it cleanly with post-action checks and file backups.', '“Teach it once, replay safely.”', ['Teach Mode', 'Pre-edit backups', 'Undo stack'], 'SCENARIO 4 OF 6', 'Smart Routines', 'Learns repeated patterns and offers to automate them after 3 runs.'],
+      ['Helpful awareness without surprises', 'DOOM DOOM notices low battery when unplugged, stalled downloads, or upcoming reminders and gently offers help — never acting unasked.', '“Offer, do not act.”', ['Battery alerts', 'Download monitor', 'Audit log'], 'SCENARIO 5 OF 6', 'Proactive Assistant', 'Every action is logged cleanly to ~/.doom/actions.jsonl with secrets redacted.'],
+      ['Full control with revocable permissions', 'Grant screen, files, browser, or terminal permissions once during setup and toggle any permission off anytime in DOOM DOOM.', '“One DOOM DOOM, under your rules.”', ['9 capabilities', 'Terminal approval', 'Never self-grants'], 'SCENARIO 6 OF 6', 'Section 8 Security', 'Safety gate lives in code outside the model.']
+    ];
+
+    function setStory(i, btn) {
+      const [t, b, q, tags, badge, ch, csub] = STORIES[i];
+      document.getElementById('st-title').textContent = t;
+      document.getElementById('st-body').textContent = b;
+      document.getElementById('st-quote').textContent = q;
+      document.getElementById('st-tags').innerHTML = tags.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('st-badge').textContent = badge;
+      document.getElementById('st-card-h').textContent = ch;
+      document.getElementById('st-card-sub').textContent = csub;
+      document.querySelectorAll('.st-dot').forEach(d => d.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    }
+
+    function copyCmd(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt);
+      const prev = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = prev, 1500);
+    }
+  </script>
+</body>
+</html>

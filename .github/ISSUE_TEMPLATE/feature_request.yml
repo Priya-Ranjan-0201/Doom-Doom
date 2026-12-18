@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new workflow, UI improvement, or safety enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Safety action level
+      options:
+        - Safe (read-only, open app, scroll)
+        - Careful (edit/move files, undoable settings)
+        - Dangerous (delete, send, pay, install — requires confirmation)

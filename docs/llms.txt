@@ -1,0 +1,19 @@
+# DOOM DOOM
+
+> DOOM DOOM is a free, open-source (MIT) voice and screen agent for desktop computers, owned and maintained by Priya Ranjan. Speak in English, Hindi, or Hinglish, and DOOM DOOM routes simple actions locally at ₹0 or uses a local/cloud vision model with safety checks enforced in code.
+
+Repository: https://github.com/Priya-Ranjan-0201/Doom-Doom
+License: MIT (`LICENSE`, `THIRD_PARTY_NOTICES.md`)
+
+## Verified Capabilities
+
+- Offline Hindi/Hinglish/English speech recognition via `faster-whisper:base` (`4/4` on synthesized WAV samples in `~1.43 s` warm).
+- `54/54` (`100.0%`) on `doom bench trilingual` across English (`18/18`), Hindi (`18/18`), and Hinglish (`18/18`).
+- Wake word `"DOOM DOOM"` / `"Open DOOM DOOM"`, local stop `"DOOM DOOM stop"` / `"DOOM DOOM ruko"`, `Alt+D` global hotkey, and `Esc` twice emergency kill switch.
+- Safety gate enforced in local Python code outside the model; Fernet + Windows DPAPI encrypted memory; pre-edit file backups.
+- Platforms: Windows standalone app (`windows-app/Doom.spec` -> `Doom.exe`), WSL2 Ubuntu verified headless CLI/tests, macOS Swift source (`app/`).
+
+## Documentation Pages
+
+- [Home](https://priya-ranjan-0201.github.io/Doom-Doom/): DOOM DOOM overview, voice pipeline, companion states, FAQ, and installation.
+- [What leaves your computer](https://priya-ranjan-0201.github.io/Doom-Doom/what-leaves-your-computer/): Screen frames, voice audio, accessibility text, and local-only mode.

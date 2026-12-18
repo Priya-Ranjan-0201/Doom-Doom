@@ -1,0 +1,8 @@
+{
+  "about": "Models that passed the Doom benchmark (item 395). doom models marks them 'tested with Doom'. Add an id only after it passes the benchmark.",
+  "updated": "2026-12-15",
+  "models": {
+    "openrouter": [],
+    "vercel": []
+  }
+}
