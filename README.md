@@ -38,9 +38,24 @@
 
 ---
 
-> **An independent, local-first desktop agent.**  
+> **An independent, open-source alternative to closed voice-and-screen agents (such as OpenAI's Skydive).**  
 > No account. No subscription. Common commands work **100% offline (`₹0` / `$0`)**. Bring your own local model (**Ollama**, **LM Studio**, **llama.cpp**, **faster-whisper**) or your own cloud key (**Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, **DeepSeek**).  
-> **DOOM DOOM is owned and maintained by Priya Ranjan.** *Not affiliated with or endorsed by any other company.*
+> **DOOM DOOM is owned and maintained by Priya Ranjan.** *Independent project — not affiliated with or endorsed by OpenAI or any other company. Product names belong to their respective owners.*
+
+---
+
+## 🔍 At a Glance: DOOM DOOM vs Closed Desktop Agents
+
+| Capability | DOOM DOOM (`0.1.0-beta`) | Closed Agents (e.g., Skydive) |
+| --- | --- | --- |
+| **Source & License** | **Open source (MIT)** — inspect & fork every line | Closed source |
+| **Price** | **Free app (`₹0` / `$0`)**; optional cloud uses your own key | Requires paid plan / subscription |
+| **Offline Mode** | **Yes** — rules + `faster-whisper` + `Ollama` / `LM Studio` | Cloud-dependent |
+| **Platforms** | **Windows 11 verified** · macOS source *(experimental, untested)* | Primarily macOS (per public demos) |
+| **Languages** | **English, Hindi (Devanagari &amp; Romanized) &amp; Hinglish** (`150/150` bench) | English-focused demos |
+| **Safety Architecture** | External deterministic `SafetyGate` (`14/14` attack tests) | Built-in closed controls |
+
+*Comparison reflects publicly visible features as of `2026-12-19` and is provided for informational purposes only.*
 
 ---
 
