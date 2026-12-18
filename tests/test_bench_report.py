@@ -31,8 +31,8 @@ def report():
 
 
 def test_the_committed_page_is_what_the_raw_runs_render(report):
-    assert (ROOT / "BENCHMARKS.md").read_text(encoding="utf-8") == report.render(), (
-        "BENCHMARKS.md is stale: run make bench-report"
+    assert (ROOT / "docs" / "reports" / "BENCHMARKS.md").read_text(encoding="utf-8") == report.render(), (
+        "docs/reports/BENCHMARKS.md is stale: run make bench-report"
     )
 
 

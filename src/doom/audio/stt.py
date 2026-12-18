@@ -538,6 +538,40 @@ def detect_stt_device() -> str:
     except Exception:
         return "cpu"
 
+
+def stt_backend_status() -> dict[str, str]:
+    """Human-readable GPU/CPU STT readiness check for first-run setup & doctor."""
+    import ctypes
+    import sys
+
+    try:
+        import ctranslate2
+
+        gpu_count = int(ctranslate2.get_cuda_device_count())
+    except Exception:
+        return {"device": "cpu", "status": "ok", "message": "Using CPU (int8) speech recognition."}
+    if gpu_count <= 0:
+        return {"device": "cpu", "status": "ok", "message": "No NVIDIA CUDA GPU detected; using CPU (int8)."}
+    _register_nvidia_dll_dirs()
+    if sys.platform == "win32":
+        missing = []
+        for dll in ("cublas64_12.dll", "cudnn64_9.dll"):
+            try:
+                ctypes.WinDLL(dll)
+            except OSError:
+                missing.append(dll)
+        if missing:
+            return {
+                "device": "cpu",
+                "status": "fallback",
+                "message": (
+                    f"NVIDIA GPU detected, but missing {', '.join(missing)}. "
+                    "Falling back to CPU (int8). For GPU speed on Windows, run: "
+                    "pip install nvidia-cublas-cu12 nvidia-cudnn-cu12"
+                ),
+            }
+    return {"device": "cuda", "status": "ok", "message": f"CUDA GPU ready ({gpu_count} device(s))."}
+
 DEFAULT_STT_PROMPT = (
     "DOOM DOOM, Open DOOM DOOM, Hello DOOM DOOM, open YouTube, Chrome, Antigravity, "
     "Settings, scroll down, next tab, volume up, DOOM DOOM stop."

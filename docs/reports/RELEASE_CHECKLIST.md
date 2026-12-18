@@ -10,9 +10,9 @@
 
 | Phase | Item | Status | Proof File |
 | --- | --- | --- | --- |
-| **A** | Revoke old Gemini API key in Google AI Studio | **DONE (confirmed by owner 2026-12-19)** | `docs/PHASE_A_REPORT.md` |
-| **A** | Clean copy outside OneDrive (`C:\dev\doom-doom`) | **DONE (mirrored cleanly)** | `docs/PHASE_A_REPORT.md` |
-| **A** | Billing caps confirmed (`yes`), `gitleaks v8.30.1` (`0` hits), `leaks: ok`, `publish-clean` confirmed | **DONE** | `docs/PHASE_A_REPORT.md`, `CLEANUP_REPORT.md` |
+| **A** | Secret scan (`gitleaks v8.30.1`), local paths scrubbed, clean single-commit branch | **DONE** | `CLEANUP_REPORT.md` |
+| **A** | Clean standalone build directory verified outside cloud sync | **DONE** | `CLEANUP_REPORT.md` |
+| **A** | Billing caps confirmed (`yes`), `gitleaks v8.30.1` (`0` hits), `leaks: ok`, `publish-clean` confirmed | **DONE** | `CLEANUP_REPORT.md` |
 | **B** | CUDA 12 auto-detect + CPU fallback, adaptive VAD, 30-run `150/150` (`100.0%`) bench, UIA `-54%` | **DONE** | `SPEED_REPORT.md`, `src/doom/audio/stt.py` |
 | **C** | Unseen domains rated `careful`, `test_14` e2e injection test (`14/14`), `Esc×2` limit + `SECURITY.md` | **DONE** | `SAFETY_REPORT.md`, `SECURITY.md` |
 | **D** | `LICENSE` (MIT + Priya Ranjan + Freefall), `THIRD_PARTY_NOTICES.md`, `NAME_CHECK.md` + 3 backup names | **DONE** | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `NAME_CHECK.md` |

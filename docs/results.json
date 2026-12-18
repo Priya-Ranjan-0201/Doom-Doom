@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-19",
+  "safety": {
+    "suite": "tests/safety/test_attacks.py",
+    "passed": 14,
+    "failed": 0,
+    "total": 14,
+    "test_14_mode": "scripted mock injection response (not a live cloud model)",
+    "live_model_redteam": "optional test added (tests/safety/test_live_redteam_optional.py); not run in CI"
+  },
+  "routing": {
+    "dev_set": {
+      "passed": 150,
+      "total": 150,
+      "note": "tuned development set"
+    },
+    "heldout_v1": {
+      "overall_passed": 22,
+      "total": 110,
+      "positive_recall": "7/92",
+      "false_match_rate": "3/18"
+    },
+    "real_speech_clips": "open (awaiting 30 owner clips)"
+  },
+  "speech_e2e_cpu": {
+    "faster-whisper:tiny": {
+      "device": "cpu:int8",
+      "runs": 30,
+      "sample_text": "Open YouTube.",
+      "vad_wait_ms": 260.0,
+      "cold_stt_ms": 2191.9,
+      "stt_p50_ms": 374.6,
+      "stt_p95_ms": 440.9,
+      "speech_end_to_action_p50_ms": 634.8,
+      "speech_end_to_action_p95_ms": 701.2
+    },
+    "faster-whisper:base": {
+      "device": "cpu:int8",
+      "runs": 30,
+      "sample_text": "Open YouTube.",
+      "vad_wait_ms": 260.0,
+      "cold_stt_ms": 1556.1,
+      "stt_p50_ms": 599.7,
+      "stt_p95_ms": 651.5,
+      "speech_end_to_action_p50_ms": 859.9,
+      "speech_end_to_action_p95_ms": 911.8
+    }
+  }
+}

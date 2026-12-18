@@ -65,6 +65,7 @@ issue, never the whole job.
 4. **No remote telemetry or analytics,** ever. Local JSONL only.
 5. **Pin exact versions** for any new dependency and explain why it is needed.
 6. **No secrets in code, tests, fixtures or git history.**
+7. **Keep comparison claims sourced.** Whenever changing the comparison table in `README.md`, update `docs/COMPARISON_SOURCES.md` and the `Last checked` date with official public sources.
 
 ## Adding a provider
 

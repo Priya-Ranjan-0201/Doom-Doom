@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-19",
+  "version": "v1-unedited-baseline",
+  "sha256": "25ea2d65a54c13a5d57f34c19c5376f9fb98d67e91929b9f8b1d782ae3f9b230",
+  "total": 110,
+  "overall_correct": 22,
+  "overall_pct": 20.0,
+  "positive_matched": 7,
+  "positive_total": 92,
+  "positive_recall_pct": 7.6,
+  "negative_false_matches": 3,
+  "negative_total": 18,
+  "false_match_rate_pct": 16.7,
+  "by_language": {
+    "english": {
+      "total": 38,
+      "ok": 10,
+      "pos_total": 32,
+      "pos_ok": 4,
+      "neg_total": 6,
+      "false_match": 0
+    },
+    "hindi": {
+      "total": 37,
+      "ok": 5,
+      "pos_total": 31,
+      "pos_ok": 1,
+      "neg_total": 6,
+      "false_match": 2
+    },
+    "hinglish": {
+      "total": 35,
+      "ok": 7,
+      "pos_total": 29,
+      "pos_ok": 2,
+      "neg_total": 6,
+      "false_match": 1
+    }
+  },
+  "misses": [
+    {
+      "language": "english",
+      "text": "uh can you bring up chrome please",
+      "expected_intent": "open"
+    },
+    {
+      "language": "english",
+      "text": "hey launch notepad for me",
+      "expected_intent": "open"
+    },
+    {
+      "language": "english",
+      "text": "mind pulling up the calculator app",
+      "expected_intent": "open"
+    },
+    {
+      "language": "english",
+      "text": "could u open githb",
+      "expected_intent": "open"
+    },
+    {
+      "language": "english",
+      "text": "fire up settings please",
+      "expected_intent": "open"
+    },
+    {
+      "language": "english",
+      "text": "would you mind scrolling down a bit",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "english",
+      "text": "scroll upwards please",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "english",
+      "text": "jump all the way down the page",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "english",
+      "text": "take me back to the very top",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "english",
+      "text": "turn the sound up a little",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "english",
+      "text": "lower the speaker volume",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "english",
+      "text": "silence the audio right now",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "english",
+      "text": "pause whatever is playing",
+      "expected_intent": "media"
+    },
+    {
+      "language": "english",
+      "text": "skip to the next tune",
+      "expected_intent": "media"
+    },
+    {
+      "language": "english",
+      "text": "go back one song",
+      "expected_intent": "media"
+    },
+    {
+      "language": "english",
+      "text": "hop to the next browser tab",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "english",
+      "text": "switch back to the last tab",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "english",
+      "text": "hit reload on this webpage",
+      "expected_intent": "reload"
+    },
+    {
+      "language": "english",
+      "text": "navigate backwards",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "english",
+      "text": "step forward in browser history",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "english",
+      "text": "make zoom normal again",
+      "expected_intent": "zoom"
+    },
+    {
+      "language": "english",
+      "text": "snap a quick screenshot",
+      "expected_intent": "screenshot"
+    },
+    {
+      "language": "english",
+      "text": "hide all windows and show desktop",
+      "expected_intent": "desktop"
+    },
+    {
+      "language": "english",
+      "text": "tell me the current clock time",
+      "expected_intent": "time"
+    },
+    {
+      "language": "english",
+      "text": "what date is it today",
+      "expected_intent": "date"
+    },
+    {
+      "language": "english",
+      "text": "how much battery do i have left",
+      "expected_intent": "status"
+    },
+    {
+      "language": "english",
+      "text": "scroll down three notches",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "english",
+      "text": "bring the window down to taskbar",
+      "expected_intent": "window"
+    },
+    {
+      "language": "hindi",
+      "text": "ज़रा कैलकुलेटर चला दो",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hindi",
+      "text": "नोटपैड खोल देना",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hindi",
+      "text": "क्रोम ब्राउज़र खोलो ना",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hindi",
+      "text": "स्पॉटिफाई शुरू कर दो",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hindi",
+      "text": "थोड़ा और नीचे करो",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hindi",
+      "text": "ऊपर की तरफ स्क्रॉल करो",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hindi",
+      "text": "एकदम ऊपर चलो",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hindi",
+      "text": "सबसे नीचे ले जाओ",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hindi",
+      "text": "आवाज़ थोड़ी तेज कर दो",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hindi",
+      "text": "वॉल्यूम धीमा करो",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hindi",
+      "text": "बिल्कुल चुप कर दो",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hindi",
+      "text": "गाना रोक दो अभी",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hindi",
+      "text": "अगला गाना लगाओ",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hindi",
+      "text": "पिछला वाला गाना फिर से चलाओ",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hindi",
+      "text": "एक नया टैब बनाओ",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hindi",
+      "text": "आगे वाले टैब पर जाओ",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hindi",
+      "text": "पीछे वाला टैब दिखाओ",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hindi",
+      "text": "इस पेज को दोबारा लोड करो",
+      "expected_intent": "reload"
+    },
+    {
+      "language": "hindi",
+      "text": "पिछले पेज पर लौटो",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "hindi",
+      "text": "आगे के पेज पर चलो",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "hindi",
+      "text": "स्क्रीन की तस्वीर खींच लो",
+      "expected_intent": "screenshot"
+    },
+    {
+      "language": "hindi",
+      "text": "सारी विंडो छुपा दो",
+      "expected_intent": "desktop"
+    },
+    {
+      "language": "hindi",
+      "text": "अभी वक्त क्या हुआ है",
+      "expected_intent": "time"
+    },
+    {
+      "language": "hindi",
+      "text": "आज कौन सी तारीख है",
+      "expected_intent": "date"
+    },
+    {
+      "language": "hindi",
+      "text": "बैटरी कितनी बची है",
+      "expected_intent": "status"
+    },
+    {
+      "language": "hindi",
+      "text": "सेटिंग्स खोल दो भाई",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hindi",
+      "text": "वाईफाई बंद करने की सेटिंग दिखाओ",
+      "expected_intent": "settings"
+    },
+    {
+      "language": "hindi",
+      "text": "दो बार नीचे स्क्रॉल करो",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hindi",
+      "text": "इस विंडो को बड़ा कर दो",
+      "expected_intent": "window"
+    },
+    {
+      "language": "hindi",
+      "text": "विंडो छोटा कर देना",
+      "expected_intent": "window"
+    },
+    {
+      "language": "hinglish",
+      "text": "arre yaar chrome khol dena",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hinglish",
+      "text": "plz yt open krdo",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hinglish",
+      "text": "notepad chalu karo zara",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hinglish",
+      "text": "gihub kholo na",
+      "expected_intent": "open"
+    },
+    {
+      "language": "hinglish",
+      "text": "thoda neche scrol kro",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hinglish",
+      "text": "upar le jao screen ko",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hinglish",
+      "text": "ekdam bottom pe jao",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hinglish",
+      "text": "top pe wapas chalo",
+      "expected_intent": "scroll"
+    },
+    {
+      "language": "hinglish",
+      "text": "awaz badha do thodi",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hinglish",
+      "text": "sound kam krdo yaar",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hinglish",
+      "text": "audio mute kr de",
+      "expected_intent": "volume"
+    },
+    {
+      "language": "hinglish",
+      "text": "music pause krdo",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hinglish",
+      "text": "next gaana lagao",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hinglish",
+      "text": "prev song chala do",
+      "expected_intent": "media"
+    },
+    {
+      "language": "hinglish",
+      "text": "ek new tab khol do",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hinglish",
+      "text": "dusre tab pe switch karo",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hinglish",
+      "text": "pichhla tab wapas lao",
+      "expected_intent": "tab"
+    },
+    {
+      "language": "hinglish",
+      "text": "browser refresh krdo",
+      "expected_intent": "reload"
+    },
+    {
+      "language": "hinglish",
+      "text": "peeche wale page pe jao",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "hinglish",
+      "text": "aage wala page kholo",
+      "expected_intent": "nav"
+    },
+    {
+      "language": "hinglish",
+      "text": "zoom normal krdo",
+      "expected_intent": "zoom"
+    },
+    {
+      "language": "hinglish",
+      "text": "screen ka photo lelo",
+      "expected_intent": "screenshot"
+    },
+    {
+      "language": "hinglish",
+      "text": "saare apps minimize krdo",
+      "expected_intent": "desktop"
+    },
+    {
+      "language": "hinglish",
+      "text": "abhi time kya ho rha h",
+      "expected_intent": "time"
+    },
+    {
+      "language": "hinglish",
+      "text": "aaj ki date batana",
+      "expected_intent": "date"
+    },
+    {
+      "language": "hinglish",
+      "text": "laptop ki battery kitni bachi",
+      "expected_intent": "status"
+    },
+    {
+      "language": "hinglish",
+      "text": "bhai तीन baar scroll down karo",
+      "expected_intent": "scroll"
+    }
+  ],
+  "false_matches": [
+    {
+      "language": "hindi",
+      "text": "कल की मीटिंग के नोट्स पढ़कर मुख्य कार्य बताओ",
+      "fired_tier": "tier2_small_model",
+      "fired_intent": "web_search"
+    },
+    {
+      "language": "hindi",
+      "text": "दोनों उत्पाद पृष्ठों की तुलना करके बेहतर विकल्प बताओ",
+      "fired_tier": "tier2_small_model",
+      "fired_intent": "web_search"
+    },
+    {
+      "language": "hinglish",
+      "text": "mere gmail me last week ke bills check karke total batao",
+      "fired_tier": "tier2_small_model",
+      "fired_intent": "web_search"
+    }
+  ]
+}

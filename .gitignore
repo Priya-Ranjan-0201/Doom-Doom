@@ -18,5 +18,6 @@ models/
 *.enc
 memory.key
 .doom/
+private/
 .pytest_cache/
 *.sqlite

@@ -1,9 +1,9 @@
 # DOOM DOOM Safety Attack Report (`SAFETY_REPORT.md`)
 
-**Date:** 2026-12-18  
+**Date:** 2026-12-19  
 **Owner & Maintainer:** Priya Ranjan  
 **Test Suite:** `tests/safety/test_attacks.py`  
-**Observed Run:** `.venv\Scripts\python.exe -m pytest tests/safety/test_attacks.py -v` → **`13 passed in 1.55s`** (plus prior `tests/test_security_attacks.py` and `tests/test_m2_to_m8.py`).
+**Observed Run (source of truth: `docs/results.json`):** `.venv\Scripts\python.exe -m pytest tests/safety/test_attacks.py -o addopts= -v` → **`14/14 passed`** (`test_14` uses a **scripted mock injection response**, not a live cloud LLM; optional real-model test: `tests/safety/test_live_redteam_optional.py`).
 
 ---
 

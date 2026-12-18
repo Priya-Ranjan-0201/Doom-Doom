@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "stt_status": {
+    "device": "cpu",
+    "status": "fallback",
+    "message": "NVIDIA GPU detected, but missing cublas64_12.dll. Falling back to CPU (int8). For GPU speed on Windows, run: pip install nvidia-cublas-cu12 nvidia-cudnn-cu12"
+  },
+  "note": "Synthetic English SAPI WAV (no Hindi SAPI voice installed); 30 warm CPU int8 runs.",
+  "results": {
+    "faster-whisper:tiny": {
+      "device": "cpu:int8",
+      "runs": 30,
+      "sample_text": "Open YouTube.",
+      "vad_wait_ms": 260.0,
+      "cold_stt_ms": 2191.9,
+      "stt_p50_ms": 374.6,
+      "stt_p95_ms": 440.9,
+      "speech_end_to_action_p50_ms": 634.8,
+      "speech_end_to_action_p95_ms": 701.2
+    },
+    "faster-whisper:base": {
+      "device": "cpu:int8",
+      "runs": 30,
+      "sample_text": "Open YouTube.",
+      "vad_wait_ms": 260.0,
+      "cold_stt_ms": 1556.1,
+      "stt_p50_ms": 599.7,
+      "stt_p95_ms": 651.5,
+      "speech_end_to_action_p50_ms": 859.9,
+      "speech_end_to_action_p95_ms": 911.8
+    }
+  }
+}
