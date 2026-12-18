@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/release-0.1.0--beta-ff6233?style=flat-square&labelColor=071a31" alt="0.1.0-beta">
   <img src="https://img.shields.io/badge/Windows%2011-verified-1fa971?style=flat-square&labelColor=071a31" alt="Windows 11 verified">
   <img src="https://img.shields.io/badge/macOS-experimental-f2a600?style=flat-square&labelColor=071a31" alt="macOS experimental">
-  <img src="https://img.shields.io/badge/bench-150%2F150-1fa971?style=flat-square&labelColor=071a31" alt="150/150 Trilingual Bench">
+  <img src="https://img.shields.io/badge/typed%20rules-dev%20150%2F150%20%7C%20held--out%2022%2F110-f2a600?style=flat-square&labelColor=071a31" alt="Rule routing on typed phrases: dev 150/150, held-out 22/110">
   <img src="https://img.shields.io/badge/safety-14%2F14-0078d4?style=flat-square&labelColor=071a31" alt="14/14 Safety Tests">
 </p>
 
@@ -46,16 +46,18 @@
 
 ## 🔍 At a Glance: DOOM DOOM vs Closed Desktop Agents
 
+*Last checked: `2026-12-19` — sources &amp; notes in [`docs/COMPARISON_SOURCES.md`](docs/COMPARISON_SOURCES.md).*
+
 | Capability | DOOM DOOM (`0.1.0-beta`) | Closed Agents (e.g., Skydive) |
 | --- | --- | --- |
-| **Source & License** | **Open source (MIT)** — inspect & fork every line | Closed source |
-| **Price** | **Free app (`₹0` / `$0`)**; optional cloud uses your own key | Requires paid plan / subscription |
-| **Offline Mode** | **Yes** — rules + `faster-whisper` + `Ollama` / `LM Studio` | Cloud-dependent |
-| **Platforms** | **Windows 11 verified** · macOS source *(experimental, untested)* | Primarily macOS (per public demos) |
-| **Languages** | **English, Hindi (Devanagari &amp; Romanized) &amp; Hinglish** (`150/150` bench) | English-focused demos |
-| **Safety Architecture** | External deterministic `SafetyGate` (`14/14` attack tests) | Built-in closed controls |
+| **Source & License** | **Open source (MIT)** — inspect &amp; fork every line | Not open source |
+| **Price** | **Free app (`₹0` / `$0`)**; optional cloud uses your own key | Closed product (not free open-source; check vendor pricing) |
+| **Offline Mode** | **Yes** — rules + `faster-whisper` + `Ollama` / `LM Studio` | Cloud-connected (offline mode not stated) |
+| **Platforms** | **Windows 11 verified** · macOS source *(experimental, untested)* | macOS shown in public demo *(as of `2026-12-19`)* |
+| **Languages** | **English, Hindi (Devanagari &amp; Romanized) &amp; Hinglish** (dev `150/150`, held-out `22/110` typed) | Not specified in public demo summary |
+| **Safety Architecture** | External deterministic `SafetyGate` (`14/14` tests; `test_14` scripted) | Built-in closed controls (not public) |
 
-*Comparison reflects publicly visible features as of `2026-12-19` and is provided for informational purposes only.*
+*DOOM DOOM is an independent project, not affiliated with or endorsed by OpenAI or any other company. Product names belong to their respective owners.*
 
 ---
 
@@ -106,7 +108,7 @@ pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
     </td>
     <td width="33%" valign="top">
       <h3>🗣️ EN · HI · Hinglish</h3>
-      Understands English, Hindi (Devanagari &amp; Romanized), and mixed Hinglish — <b><code>150/150</code> (100%)</b> on the 30-repeat rule suite.
+      Understands English, Hindi (Devanagari &amp; Romanized), and mixed Hinglish. Rule routing (typed): dev <code>150/150</code>, held-out <b><code>22/110</code></b> (see <a href="docs/reports/BENCHMARKS.md"><code>BENCHMARKS.md</code></a>).
     </td>
   </tr>
   <tr>
@@ -170,14 +172,18 @@ flowchart LR
 
 ## 📊 Benchmarks
 
-*Measured on Windows 11 (`10.0.26300`), Python `3.12.10`, `12` logical CPUs, `15.2 GB` RAM (`NVIDIA` GPU detected; `cublas64_12.dll` missing on PATH so STT falls back cleanly to CPU `int8`). Full report: [`SPEED_REPORT.md`](SPEED_REPORT.md).*
+*Measured on Windows 11 (`10.0.26300`), Python `3.12.10`, `12` logical CPUs, `15.2 GB` RAM (`NVIDIA` GPU detected; `cublas64_12.dll` missing on PATH so STT falls back cleanly to CPU `int8`). Full report: [`SPEED_REPORT.md`](docs/reports/SPEED_REPORT.md).*
 
 | Stage / Metric | Measured | Target | Status |
 | --- | --- | --- | --- |
-| Trilingual instant routing (`30` repeats × `150` cases) | **`150/150` (`100.0%`)** — EN `50`, HI `50`, Hinglish `50` | `>= 140/150` | ✅ **PASS** |
-| Rule routing (`route_ms`) | **`p50 = 0.0483 ms`** · `p95 = 0.1336 ms` | `< 100 ms` | ✅ **PASS** |
-| `SafetyGate` check (`gate_ms`) | **`p50 = 0.0173 ms`** · `p95 = 0.0440 ms` | — | ✅ **Measured** |
-| Text → action (`text_to_action_ms`) | **`p50 = 0.0688 ms`** · `p95 = 0.1815 ms` | `< 400 ms` | ✅ **PASS** |
+| **`speech_end → action_start` (CPU `int8`, `faster-whisper:tiny`, 30 warm runs)** | **`p50 = 634.8 ms`** · `p95 = 701.2 ms` *(cold `2191.9 ms`)* | `< 400 ms` / `< 1 s` | ❌ MISS `<400ms` · ✅ PASS `<1s` |
+| **`speech_end → action_start` (CPU `int8`, `faster-whisper:base`, 30 warm runs)** | **`p50 = 859.9 ms`** · `p95 = 911.8 ms` *(cold `1556.1 ms`)* | `< 400 ms` / `< 1 s` | ❌ MISS `<400ms` · ✅ PASS `<1s` |
+| Rule routing on typed phrases (`dev_set`, 150 tuned cases) | `150/150` (`100.0%`) — EN `50`, HI `50`, Hinglish `50` | dev only | ⚠️ **Overfit to dev** |
+| Rule routing on typed phrases (`heldout_set`, 110 frozen unseen cases) | **`22/110` (`20.0%`)** — positive recall `7/92` (`7.6%`), false-match rate `3/18` (`16.7%`) | honest baseline | 📊 **Baseline ([`BENCHMARKS.md`](docs/reports/BENCHMARKS.md))** |
+| Real spoken audio accuracy (30 quiet + noisy clips) | *Not yet recorded* | owner recordings | ⏳ **Open** |
+| *Internal stage:* rule routing (`route_ms`) | `p50 = 0.0483 ms` · `p95 = 0.1336 ms` | internal only | ✅ **Measured** |
+| *Internal stage:* `SafetyGate` check (`gate_ms`) | `p50 = 0.0173 ms` · `p95 = 0.0440 ms` | internal only | ✅ **Measured** |
+| *Internal stage:* text → action (`text_to_action_ms`) | `p50 = 0.0688 ms` · `p95 = 0.1815 ms` | internal only | ✅ **Measured** |
 | Windows UIA context (`64` nodes, depth `6`, `1 s` cache) | **`189.9 ms` fresh** (was `413.9 ms`) · **`< 1 ms` cached** | — | ✅ **Measured** |
 | VAD endpoint wait (`EnergyVAD`) | `260.0 ms` (adaptive: `220` / `300` / `560 ms`) | — | ✅ **Measured** |
 | `faster-whisper:tiny` warm p50 (CPU `int8`) | `756.8 ms` (cold `2128.5 ms`) | `< 1 s` | ✅ **PASS (EN)** |
@@ -203,14 +209,14 @@ flowchart LR
 - **4 deterministic action levels:** `safe` (run), `careful` (backup/undo; first visit to any unseen web domain), `dangerous` (explicit confirmation; physical click/key required for payments &amp; security), `blocked` (never).
 - **Emergency stop:** **`Esc` twice within 1 s** OR say **`"DOOM DOOM stop"` / `"DOOM DOOM ruko"`** *(Windows UIPI blocks `Esc×2` over elevated Admin windows — use voice stop there)*.
 - **Zero telemetry · keys stay out of git:** Memory is encrypted locally (`~/.doom/memory.enc`); audio/screenshots leave your computer only when you select a cloud model preset.
-- **Verified:** **`14/14`** automated attack tests passing ([`SAFETY_REPORT.md`](SAFETY_REPORT.md)) · `gitleaks v8.30.1` clean export · [`SECURITY.md`](SECURITY.md).
+- **Verified (source: [`docs/results.json`](docs/results.json)):** **`14/14`** automated attack tests passing ([`SAFETY_REPORT.md`](docs/reports/SAFETY_REPORT.md)) — note that `test_14` uses a **scripted mock injection response** (not a live cloud model; opt-in live test in `tests/safety/test_live_redteam_optional.py`). `gitleaks v8.30.1` clean export · [`SECURITY.md`](SECURITY.md).
 
 ---
 
 ## 🗺️ Roadmap & Platform Status
 
 - [x] **Windows 11** standalone `Doom.exe` (unsigned beta), active-mic auto-select, adaptive VAD
-- [x] **`150/150` (`100.0%`)** EN/HI/Hinglish routing (`30`-repeat benchmark)
+- [x] **`150/150`** dev-set &amp; **`22/110`** frozen held-out baseline published honestly ([`BENCHMARKS.md`](docs/reports/BENCHMARKS.md))
 - [x] **`14/14`** safety attack tests + unseen domains rated `careful`
 - [x] Live multi-step HUD (`Capture › Think › Click › Type › Verify`) &amp; pulsing pointer overlay
 - [ ] Clean **Windows 10** VM install &amp; voice test (`help wanted`)
@@ -229,7 +235,7 @@ If **DOOM DOOM** saves you time or teaches you something about local AI agents, 
 - **Add a command in 10 minutes:** [`docs/ADD_COMMAND.md`](docs/ADD_COMMAND.md)
 - **Starter issues:** [`docs/GOOD_FIRST_ISSUES.md`](docs/GOOD_FIRST_ISSUES.md)
 - **Discussions:** [Q&amp;A · Show &amp; Tell · Ideas · Language Packs](https://github.com/Priya-Ranjan-0201/Doom-Doom/discussions)
-- **Documentation:** [`GUIDE.md`](GUIDE.md) · [`docs/PLATFORMS.md`](docs/PLATFORMS.md) · [`SPEED_REPORT.md`](SPEED_REPORT.md) · [`SAFETY_REPORT.md`](SAFETY_REPORT.md) · [`docs/CLAIMS_CHECK.md`](docs/CLAIMS_CHECK.md) · [`NAME_CHECK.md`](NAME_CHECK.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- **Documentation:** [`GUIDE.md`](GUIDE.md) · [`docs/PLATFORMS.md`](docs/PLATFORMS.md) · [`SPEED_REPORT.md`](docs/reports/SPEED_REPORT.md) · [`SAFETY_REPORT.md`](docs/reports/SAFETY_REPORT.md) · [`docs/CLAIMS_CHECK.md`](docs/CLAIMS_CHECK.md) · [`NAME_CHECK.md`](docs/reports/NAME_CHECK.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 
 ---
 

@@ -23,7 +23,7 @@ from bench_speed import pct, replay_table, table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "benchmarks"
-OUT = ROOT / "BENCHMARKS.md"
+OUT = ROOT / "docs" / "reports" / "BENCHMARKS.md"
 
 NAMES = {
     "endpoint_ms": "endpoint",

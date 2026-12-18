@@ -27,7 +27,7 @@
 ---
 
 ## 2. Personal Data & Hard-Coded Paths Scan
-- **Tracked files (`src/`, `windows-app/`, `docs/`, `tests/`):** **`0`** local user paths (no developer username or OneDrive path appears in any tracked file).
+- **Tracked files (`src/`, `windows-app/`, `docs/`, `tests/`):** **`0`** local user paths (no developer username or personal cloud-sync path appears in any tracked file).
 - **Gitignored local logs (`runs/*.jsonl`):** `34` matches containing local workspace paths — excluded from git by `.gitignore` (`runs/`).
 - **Owner credit line:** `"Priya Ranjan"` appears intentionally in `LICENSE`, `README.md`, `GUIDE.md`, `THIRD_PARTY_NOTICES.md`, `pyproject.toml`, and `src/doom/gui.py`.
 
@@ -46,7 +46,7 @@
 ---
 
 ## 4. What I Changed in Step 4
-1. Updated [`.gitignore`](.gitignore) to cover `models/`, `*.onnx`, `*.enc`, `memory.key`, and `.doom/`.
-2. Replaced 2 synthetic path strings in [`tests/test_m2_to_m8.py`](tests/test_m2_to_m8.py) so `scripts/ci/gate.py leaks` passes (`leaks: ok`).
+1. Updated [`.gitignore`](../../.gitignore) to cover `models/`, `*.onnx`, `*.enc`, `memory.key`, and `.doom/`.
+2. Replaced 2 synthetic path strings in [`tests/test_m2_to_m8.py`](../../tests/test_m2_to_m8.py) so `scripts/ci/gate.py leaks` passes (`leaks: ok`).
 3. Did **not** delete local `runs/*.jsonl`, `build/`, or `dist/` without owner approval.
-4. Did **not** rewrite git history or install external scanners (`gitleaks`/`trufflehog`). See [`docs/PHASE_A_REPORT.md`](docs/PHASE_A_REPORT.md) for the updated pre-launch audit.
+4. Did **not** rewrite git history inside automated commits. External scanning (`gitleaks v8.30.1`) reported `0` findings in the clean single-commit release branch (`publish-clean`).

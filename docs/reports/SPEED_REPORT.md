@@ -1,5 +1,25 @@
 # DOOM DOOM Stage-Timing Baseline (`SPEED_REPORT.md`)
 
+## Top-Level User-Felt Speed: `speech_end → action_start` (CPU `int8`, 30 Warm Runs)
+
+**Date:** `2026-12-19`  
+**Machine:** Windows 11 (`10.0.26300`), Python `3.12.10`, `12` logical CPUs, `15.2 GB` RAM  
+**GPU Status:** NVIDIA GPU detected, `cublas64_12.dll` missing on host PATH → automatic fallback to **`cpu:int8`** (`pip install nvidia-cublas-cu12 nvidia-cudnn-cu12` enables CUDA 12 on Windows).  
+**Method:** Synthetic English SAPI WAV (`"open YouTube"`, `16 kHz` mono — no Hindi SAPI voice installed; Hindi/Hinglish recorded clips are open) passed through real `EnergyVAD` (`hangover_ms=260`) → `FasterWhisperSTT` → `route_command()` → `SafetyGate.check()` → `DryRunExecutor`. Raw data: [`benchmarks/speech_e2e_cpu.json`](../../benchmarks/speech_e2e_cpu.json).
+
+| Top-Level Metric | Hardware / Model | `p50` | `p95` | vs `< 400 ms` Target | vs `< 1000 ms` Target |
+| --- | --- | ---: | ---: | :---: | :---: |
+| **`speech_end → action_start`** | CPU `int8` · `faster-whisper:tiny` (cold `2191.9 ms`) | **`634.8 ms`** | **`701.2 ms`** | **MISS** | **PASS** |
+| **`speech_end → action_start`** | CPU `int8` · `faster-whisper:base` (cold `1556.1 ms`) | **`859.9 ms`** | **`911.8 ms`** | **MISS** | **PASS** |
+| **GPU (`cuda:float16`)** | *Not measured on this host (`cublas64_12.dll` missing)* | *OPEN* | *OPEN* | — | — |
+
+> **Streaming STT note:** Chunked partial inference was **not** enabled for CPU `faster-whisper` because CTranslate2 Whisper re-encodes the entire buffer per partial (slower than waiting for the `260 ms` VAD endpoint on CPU).
+
+---
+
+## Internal Stages (Not User-Felt Total)
+
+
 **Date:** 2026-12-19  
 **Machine:** Windows 11 (10.0.26300) · Python `3.12.10` · `12` logical CPUs · `15.2 GB` RAM  
 **Dataset:** `TRILINGUAL_CASES` (`150` commands across English, Hindi, Hinglish, `30` repeats/command)  

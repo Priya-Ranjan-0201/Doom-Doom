@@ -1,5 +1,39 @@
 # Benchmarks
 
+## Rule Routing Accuracy: Dev Set vs Frozen Held-Out Set vs Real Speech
+
+**Date:** `2026-12-19`  
+**Method:** Typed text evaluated against `doom.route.route_command(text, 1280, 720, pointer=(640, 360))` with **zero tuning to the held-out set**. The held-out set is SHA-256 frozen in [`benchmarks/heldout_set.sha256`](../../benchmarks/heldout_set.sha256) and guarded by [`scripts/ci/check_heldout_freeze.py`](../../scripts/ci/check_heldout_freeze.py) (`pytest tests/test_heldout_freeze.py`) so no held-out phrase can be copied into rules or dev tests.
+
+### Summary Table
+
+| Dataset | Split | Cases | Overall Accuracy | Positive Recall (should match rule) | False-Match Rate (should go to model) | Raw File |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Dev set** *(tuned while writing rules)* | 50 EN · 50 HI · 50 Hinglish | `150` | **`150/150` (`100.0%`)** | — | — | [`benchmarks/dev_set.json`](../../benchmarks/dev_set.json) |
+| **Held-out set v1** *(frozen, unseen, unedited baseline)* | 38 EN · 37 HI · 35 Hinglish (`18` negatives = `16.4%`) | `110` | **`22/110` (`20.0%`)** | **`7/92` (`7.6%`)** | **`3/18` (`16.7%`)** | [`benchmarks/heldout_baseline_v1.json`](../../benchmarks/heldout_baseline_v1.json) |
+| **Real spoken clips** *(quiet & noisy rooms)* | 30 owner clips (EN/HI/Hinglish) | `30` | **OPEN** *(not yet recorded)* | — | — | — |
+
+### Held-Out Set v1 Breakdown by Language (History — Do Not Overwrite)
+
+| Language | Overall | Positive Recall | False-Match Rate |
+| --- | ---: | ---: | ---: |
+| **English** | `10/38` (`26.3%`) | `4/32` (`12.5%`) | `0/6` (`0.0%`) |
+| **Hindi** *(Devanagari)* | `5/37` (`13.5%`) | `1/31` (`3.2%`) | `2/6` (`33.3%`) |
+| **Hinglish** *(mixed / typos / number words)* | `7/35` (`20.0%`) | `2/29` (`6.9%`) | `1/6` (`16.7%`) |
+
+### Key Findings from the Unedited Held-Out Baseline
+1. **The old `150/150` (`100%`) claim only measured phrasing memorized in `dev_set`.** On natural, varied, unseen wording (`heldout_set` v1), positive rule recall dropped sharply to **`7.6%` (`7/92`)**.
+2. **All 3 false matches** (`3/18 = 16.7%`) came from the overly greedy `batao` → `web_search` rule in `src/doom/route.py`:
+   - `"कल की मीटिंग के नोट्स पढ़कर मुख्य कार्य बताओ"` → wrongly routed to `web_search`
+   - `"दोनों उत्पाद पृष्ठों की तुलना करके बेहतर विकल्प बताओ"` → wrongly routed to `web_search`
+   - `"mere gmail me last week ke bills check karke total batao"` → wrongly routed to `web_search`
+3. **All 85 missed positive phrases** are recorded verbatim in [`benchmarks/heldout_baseline_v1.json`](../../benchmarks/heldout_baseline_v1.json) (not copied into rules!). Next step after owner approval: improve general rule logic (filler stripping, synonym normalization, restricting `batao` web search) and measure on a **brand-new** held-out v2 set while keeping v1 permanently in history.
+4. **Real spoken audio clips (30 clips, quiet & noisy):** Owner still needs to record these so speech-to-text WER and end-to-end spoken accuracy can be measured.
+
+---
+
+## Historical Simulated Pipeline Benchmarks
+
 How long Doom takes from the moment you stop talking to what you see: feedback, the first action and the first written answer. Everything here runs offline with no model, no network and no real input, so anyone can rerun it.
 
 ```sh
@@ -8,7 +42,7 @@ make bench-speed                                   # the speed tables
 .venv/bin/python scripts/bench_speed.py --replay   # end of speech only
 ```
 
-Each table below was recorded on the code of its step; rerunning a command measures the code you have. The raw runs (every run, every clock) are in [`benchmarks/`](benchmarks/), and this page is rendered from them by `scripts/bench_report.py`: every number here comes from those files.
+Each table below was recorded on the code of its step; rerunning a command measures the code you have. The raw runs (every run, every clock) are in [`benchmarks/`](../../benchmarks), and this page is rendered from them by `scripts/bench_report.py`: every number here comes from those files.
 
 Clocks, in ms from the end of speech (the last voiced audio of the recording):
 
@@ -31,7 +65,7 @@ A spoken request goes through the brain's real wire, session, planner loop and s
 
 The code before the speed work.
 
-`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-baseline.json`](benchmarks/speed-baseline.json).
+`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-baseline.json`](../../benchmarks/speed-baseline.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -45,7 +79,7 @@ The code before the speed work.
 
 A click's target is shown while the safety gate decides on it, instead of after.
 
-`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step2-target-feedback.json`](benchmarks/speed-step2-target-feedback.json).
+`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step2-target-feedback.json`](../../benchmarks/speed-step2-target-feedback.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -62,7 +96,7 @@ A click's target is shown while the safety gate decides on it, instead of after.
 
 Find bar, back, forward, reload, new tab and undo run as one key press, with no model call.
 
-`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step5-local-shortcuts.json`](benchmarks/speed-step5-local-shortcuts.json).
+`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step5-local-shortcuts.json`](../../benchmarks/speed-step5-local-shortcuts.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +113,7 @@ Find bar, back, forward, reload, new tab and undo run as one key press, with no 
 
 Find, back, forward, reload and new tab run locally only in a known browser. The simulated app is not a browser, so this request goes to the model again.
 
-`.venv/bin/python scripts/bench_speed.py --scenario find`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-browser-only-shortcuts.json`](benchmarks/speed-browser-only-shortcuts.json).
+`.venv/bin/python scripts/bench_speed.py --scenario find`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-browser-only-shortcuts.json`](../../benchmarks/speed-browser-only-shortcuts.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -96,7 +130,7 @@ The same requests with the Codex planner, on a stand-in for the Codex CLI (no mo
 
 The app-server starts on the first request.
 
-`.venv/bin/python scripts/bench_speed.py --planner codex-stub --codex-start-ms 1500`: 30 runs per scenario, seed 1; speech to text 300 ms, Codex stand-in, app-server start 1500 ms, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-codex-baseline.json`](benchmarks/speed-codex-baseline.json).
+`.venv/bin/python scripts/bench_speed.py --planner codex-stub --codex-start-ms 1500`: 30 runs per scenario, seed 1; speech to text 300 ms, Codex stand-in, app-server start 1500 ms, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-codex-baseline.json`](../../benchmarks/speed-codex-baseline.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -110,7 +144,7 @@ The app-server starts on the first request.
 
 The app-server starts while you are still talking, so the first request does not wait for it.
 
-`.venv/bin/python scripts/bench_speed.py --planner codex-stub --codex-start-ms 1500`: 30 runs per scenario, seed 1; speech to text 300 ms, Codex stand-in, app-server start 1500 ms, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-codex-step3-warm-provider.json`](benchmarks/speed-codex-step3-warm-provider.json).
+`.venv/bin/python scripts/bench_speed.py --planner codex-stub --codex-start-ms 1500`: 30 runs per scenario, seed 1; speech to text 300 ms, Codex stand-in, app-server start 1500 ms, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-codex-step3-warm-provider.json`](../../benchmarks/speed-codex-step3-warm-provider.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -132,7 +166,7 @@ While the planner writes, the brain checks whether a screen change made its plan
 
 Every screen change during a turn sends its frame to the decider.
 
-`.venv/bin/python scripts/bench_speed.py --busy-screen`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame; an animated banner changes every 250 ms. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step9-before-busy.json`](benchmarks/speed-step9-before-busy.json).
+`.venv/bin/python scripts/bench_speed.py --busy-screen`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame; an animated banner changes every 250 ms. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`speed-step9-before-busy.json`](../../benchmarks/speed-step9-before-busy.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -146,7 +180,7 @@ Every screen change during a turn sends its frame to the decider.
 
 A change inside an area that was already changing, with the element table unchanged, sends no frame. A change in a new area still sends its frame.
 
-`.venv/bin/python scripts/bench_speed.py --busy-screen`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame; an animated banner changes every 250 ms. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-after-busy.json`](benchmarks/speed-step9-after-busy.json).
+`.venv/bin/python scripts/bench_speed.py --busy-screen`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame; an animated banner changes every 250 ms. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-after-busy.json`](../../benchmarks/speed-step9-after-busy.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -165,7 +199,7 @@ A change inside an area that was already changing, with the element table unchan
 
 The busy-screen baseline without the banner.
 
-`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-before.json`](benchmarks/speed-step9-before.json).
+`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-before.json`](../../benchmarks/speed-step9-before.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -179,7 +213,7 @@ The busy-screen baseline without the banner.
 
 The busy-screen code after the change, without the banner.
 
-`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-after.json`](benchmarks/speed-step9-after.json).
+`.venv/bin/python scripts/bench_speed.py`: 30 runs per scenario, seed 1; speech to text 300 ms, model 1200 ms to first token, safety decision 400 ms, jitter ±15%; the simulated app acknowledges in 20 ms, sends a frame 150 ms after a change and its element table 100 ms after each frame. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-16. Raw: [`speed-step9-after.json`](../../benchmarks/speed-step9-after.json).
 
 | scenario | endpoint p50 / p95 | feedback p50 / p95 | pointer p50 / p95 | action p50 / p95 | answer p50 / p95 | done p50 / p95 | planner calls | frames to model | success |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -200,7 +234,7 @@ Only the energy endpoint (the hands-free path), no brain: every fixture recordin
 
 The energy endpoint before the noise escape.
 
-`.venv/bin/python scripts/bench_speed.py --replay`: 30 runs per audio, seed 1. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`endpoint-baseline.json`](benchmarks/endpoint-baseline.json).
+`.venv/bin/python scripts/bench_speed.py --replay`: 30 runs per audio, seed 1. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`endpoint-baseline.json`](../../benchmarks/endpoint-baseline.json).
 
 | audio | endpoint p50 / p95 | cut off early | no end within 3 s |
 |---|---:|---:|---:|
@@ -218,7 +252,7 @@ The energy endpoint before the noise escape.
 
 A steady sound well below the speech, held for a while, now ends the request.
 
-`.venv/bin/python scripts/bench_speed.py --replay`: 30 runs per audio, seed 1. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`endpoint-step4-endpointing.json`](benchmarks/endpoint-step4-endpointing.json).
+`.venv/bin/python scripts/bench_speed.py --replay`: 30 runs per audio, seed 1. Apple M1 Pro, Darwin 25.6.0, Python 3.11.11, 2026-12-15. Raw: [`endpoint-step4-endpointing.json`](../../benchmarks/endpoint-step4-endpointing.json).
 
 | audio | endpoint p50 / p95 | cut off early | no end within 3 s |
 |---|---:|---:|---:|

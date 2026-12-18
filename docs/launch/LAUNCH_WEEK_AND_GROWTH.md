@@ -3,7 +3,7 @@
 ## Phase I — Launch Week (Day by Day)
 | Day | Action |
 | --- | --- |
-| **Day 0 (Pre-flight)** | Revoke old Gemini key, move repo out of OneDrive, record real 20 s GIF + 60–90 s demo video, publish `publish-clean` branch & `v0.1.0-beta` pre-release, upload `social-preview.png`, open 12 starter issues. |
+| **Day 0 (Pre-flight)** | Record real 20 s GIF + 60–90 s demo video, verify `SHA256SUMS.txt` & `gitleaks`, publish `publish-clean` branch & `v0.1.0-beta` pre-release, upload `social-preview.png`, open 12 starter issues. |
 | **Day 1** | Post **Show HN** (plain title + honest first comment). Stay active replying to every comment within 24 h. |
 | **Day 2** | Share English X thread + LinkedIn post with real demo clip and 3 measured numbers. |
 | **Day 3** | Post technical post-mortem on `r/Python` (follow self-promo rules). Publish English dev.to article. |
